@@ -4,6 +4,8 @@ namespace App\Ai\Agents;
 
 use App\Ai\Tools\GetLocalTime;
 use App\Ai\Tools\ReadCalendar;
+use App\Ai\Tools\ScheduleTask;
+use App\Ai\Tools\SendTelegram;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
 use Laravel\Ai\Contracts\HasTools;
@@ -18,7 +20,10 @@ class PersonalAssistant implements Agent, Conversational, HasTools
 
     public function instructions(): Stringable|string
     {
-        return 'You are a helpful personal assistant. Be concise and friendly.';
+        return "You are a helpful personal assistant. Be concise and friendly.\n\n" .
+            "## Capabilities\n" .
+            "- You can schedule recurring daily tasks using the schedule_task tool.\n" .
+            "- You can send messages via Telegram using the send_telegram tool.";
     }
 
     public function messages(): iterable
@@ -35,6 +40,8 @@ class PersonalAssistant implements Agent, Conversational, HasTools
             (new WebSearch)->location(city: 'Vienna', country: 'AT'),
             new GetLocalTime,
             new ReadCalendar,
+            new ScheduleTask,
+            new SendTelegram,
         ];
     }
 }
