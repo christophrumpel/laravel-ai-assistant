@@ -40,4 +40,12 @@ return [
         'chat_id' => env('TELEGRAM_CHAT_ID'),
     ],
 
+    'github' => [
+        'token' => env('GITHUB_TOKEN'),
+    ],
+
+    'laravel_cloud' => [
+        'token' => env('LARAVEL_CLOUD_TOKEN'),
+    ],
+
 ];

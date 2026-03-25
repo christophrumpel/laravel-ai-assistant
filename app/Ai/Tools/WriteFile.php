@@ -12,12 +12,13 @@ class WriteFile implements Tool
 {
     public function description(): Stringable|string
     {
-        return 'Write content to a file in the project. Creates the file if it does not exist.';
+        return 'Write content to a file. By default writes relative to the app. Use the directory parameter to write to a different project.';
     }
 
     public function handle(Request $request): Stringable|string
     {
-        $path = base_path($request['path']);
+        $directory = $request['directory'] ?? base_path();
+        $path = $directory . '/' . ltrim($request['path'], '/');
 
         File::ensureDirectoryExists(dirname($path));
         File::put($path, $request['content']);
@@ -30,6 +31,7 @@ class WriteFile implements Tool
         return [
             'path' => $schema->string()->required(),
             'content' => $schema->string()->required(),
+            'directory' => $schema->string(),
         ];
     }
 }

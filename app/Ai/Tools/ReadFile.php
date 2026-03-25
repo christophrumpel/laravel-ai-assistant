@@ -11,12 +11,13 @@ class ReadFile implements Tool
 {
     public function description(): Stringable|string
     {
-        return 'Read the contents of a file in the project.';
+        return 'Read the contents of a file. By default reads relative to the app. Use the directory parameter to read from a different project.';
     }
 
     public function handle(Request $request): Stringable|string
     {
-        $path = base_path($request['path']);
+        $directory = $request['directory'] ?? base_path();
+        $path = $directory . '/' . ltrim($request['path'], '/');
 
         if (! file_exists($path)) {
             return "File not found: {$request['path']}";
@@ -29,6 +30,7 @@ class ReadFile implements Tool
     {
         return [
             'path' => $schema->string()->required(),
+            'directory' => $schema->string(),
         ];
     }
 }
