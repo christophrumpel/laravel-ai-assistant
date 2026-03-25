@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "08d5a238a343004b910ec052d2d59ac3",
+    "content-hash": "8f5dd4720285e84271dd98c04211a1e8",
     "packages": [
         {
             "name": "brick/math",
@@ -2598,6 +2598,57 @@
                 }
             ],
             "time": "2026-02-16T23:10:27+00:00"
+        },
+        {
+            "name": "om/icalparser",
+            "version": "v4.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/OzzyCzech/icalparser.git",
+                "reference": "899dd666de6efecc5587e1bfb1e8c16e902bf482"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/OzzyCzech/icalparser/zipball/899dd666de6efecc5587e1bfb1e8c16e902bf482",
+                "reference": "899dd666de6efecc5587e1bfb1e8c16e902bf482",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "nette/tester": "^2.6.0"
+            },
+            "suggest": {
+                "ext-dom": "for timezone tool"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "om\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Roman Ožana",
+                    "email": "roman@ozana.cz"
+                }
+            ],
+            "description": "Simple iCal parser",
+            "keywords": [
+                "calendar",
+                "ical",
+                "parser"
+            ],
+            "support": {
+                "issues": "https://github.com/OzzyCzech/icalparser/issues",
+                "source": "https://github.com/OzzyCzech/icalparser/tree/v4.1.0"
+            },
+            "time": "2026-03-25T08:45:27+00:00"
         },
         {
             "name": "phpoption/phpoption",
