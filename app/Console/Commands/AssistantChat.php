@@ -25,6 +25,9 @@ class AssistantChat extends Command
         info('Welcome! I\'m your personal AI assistant. Type "exit" to quit.');
         $this->newLine();
 
+        $user = (object) ['id' => 'cli-user'];
+        $assistant = PersonalAssistant::make()->forUser($user);
+
         while (true) {
             $input = text(
                 label: 'You',
@@ -39,10 +42,10 @@ class AssistantChat extends Command
 
             $this->newLine();
 
-            $events = task('Thinking...', function () use ($input) {
+            $events = task('Thinking...', function () use ($assistant, $input) {
                 $collected = [];
 
-                PersonalAssistant::make()->stream($input)->each(function ($event) use (&$collected) {
+                $assistant->stream($input)->each(function ($event) use (&$collected) {
                     $collected[] = $event;
                 });
 
