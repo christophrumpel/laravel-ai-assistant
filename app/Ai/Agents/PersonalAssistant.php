@@ -4,10 +4,13 @@ namespace App\Ai\Agents;
 
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
+use Laravel\Ai\Contracts\HasTools;
+use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Promptable;
+use Laravel\Ai\Providers\Tools\WebSearch;
 use Stringable;
 
-class PersonalAssistant implements Agent, Conversational
+class PersonalAssistant implements Agent, Conversational, HasTools
 {
     use Promptable;
 
@@ -19,5 +22,15 @@ class PersonalAssistant implements Agent, Conversational
     public function messages(): iterable
     {
         return [];
+    }
+
+    /**
+     * @return Tool[]
+     */
+    public function tools(): iterable
+    {
+        return [
+            (new WebSearch)->location(city: 'Vienna', country: 'AT'),
+        ];
     }
 }
