@@ -6,6 +6,7 @@ use App\Ai\Agents\PersonalAssistant;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class TelegramController extends Controller
@@ -45,6 +46,8 @@ class TelegramController extends Controller
             // Send the response
             $this->sendMessage($chatId, (string) $response);
         } catch (Throwable $e) {
+            Log::error('Agent error: ' . $e->getMessage(), ['exception' => $e]);
+
             $error = match (true) {
                 str_contains($e->getMessage(), 'overloaded') => '⚠️ AI provider is overloaded. Please try again in a moment.',
                 str_contains($e->getMessage(), 'rate') => '⚠️ Rate limit hit. Please wait a moment and try again.',
