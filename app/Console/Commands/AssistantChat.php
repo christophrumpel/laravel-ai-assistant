@@ -26,7 +26,7 @@ class AssistantChat extends Command
         $this->newLine();
 
         $user = (object) ['id' => 'cli-user'];
-        $assistant = PersonalAssistant::make()->forUser($user);
+        $assistant = PersonalAssistant::make()->continueLastConversation($user);
 
         while (true) {
             $input = text(

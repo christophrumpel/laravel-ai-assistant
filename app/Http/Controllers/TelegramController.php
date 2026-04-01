@@ -41,7 +41,7 @@ class TelegramController extends Controller
         try {
             // Run the agent
             $user = (object) ['id' => $chatId];
-            $response = PersonalAssistant::make()->forUser($user)->prompt($text);
+            $response = PersonalAssistant::make()->continueLastConversation($user)->prompt($text);
 
             // Send the response
             $this->sendMessage($chatId, (string) $response);
