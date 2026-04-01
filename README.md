@@ -31,10 +31,16 @@ touch database/database.sqlite
 php artisan migrate
 ```
 
-Add your API key to `.env`:
+Add your AI provider key to `.env`. The default provider is set to `anthropic` in `config/ai.php`, but you can change it to any supported provider (OpenAI, Google, etc.):
 
 ```
 ANTHROPIC_API_KEY=your-key-here
+```
+
+Or switch the default in `config/ai.php` and set the matching key:
+
+```
+OPENAI_API_KEY=your-key-here
 ```
 
 Start chatting:
@@ -53,21 +59,16 @@ To connect the assistant to Telegram:
    TELEGRAM_BOT_TOKEN=your-bot-token
    TELEGRAM_CHAT_ID=your-chat-id
    ```
-3. Deploy to a public server (e.g. [Laravel Forge](https://forge.laravel.com) or [Laravel Cloud](https://cloud.laravel.com))
-4. Register the webhook:
+3. Deploy to a VPS (e.g. [Laravel Forge](https://forge.laravel.com)) and register the webhook:
    ```bash
    php artisan telegram:set-webhook https://your-domain.com
    ```
 
+Deploying to a VPS like Forge has the added benefit that your assistant can actually work on the server — creating projects, running commands, and managing code.
+
 ## Scheduled Tasks
 
-The assistant can schedule daily tasks. To run them, add this to your server's crontab:
-
-```
-* * * * * cd /path-to-project && php artisan schedule:run >> /dev/null 2>&1
-```
-
-And register the task runner in `routes/console.php` or your scheduler.
+The assistant can schedule daily tasks. Just make sure the [Laravel scheduler](https://laravel.com/docs/scheduling) is enabled on your server — on most platforms like Forge, this is a single click.
 
 ## Customization
 
