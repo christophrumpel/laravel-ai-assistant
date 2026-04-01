@@ -1,8 +1,10 @@
 # Personal AI Assistant with Laravel
 
-A personal AI assistant built with [Laravel](https://laravel.com) and the [Laravel AI SDK](https://laravel.com/docs/ai). This is the companion repo for the YouTube video: **[Video link coming soon]**
+A personal AI assistant built with [Laravel](https://laravel.com) and the [Laravel AI SDK](https://laravel.com/docs/ai). This is the companion repo for the YouTube video:
 
-> **Note:** This is an MVP built for the video — a starting point to show what's possible, not a production-ready application.
+📺 **[Watch the video](https://youtu.be/DOABX6QYsYg)**
+
+> **Note:** This is an MVP built for the video — a starting point to show what's possible, not a production-ready application. Some things (like the Vienna timezone, Forge project directory, or the calendar path) are customized for the demo — adjust them to your own setup.
 
 ## What It Does
 
