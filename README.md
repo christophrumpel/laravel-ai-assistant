@@ -1,3 +1,5 @@
+
+
 # Personal AI Assistant with Laravel
 
 A personal AI assistant built with [Laravel](https://laravel.com) and the [Laravel AI SDK](https://laravel.com/docs/ai). This is the companion repo for the YouTube video:
@@ -39,7 +41,7 @@ Add your AI provider key to `.env`. The default provider is set to `anthropic` i
 ANTHROPIC_API_KEY=your-key-here
 ```
 
-Or switch the default in `config/ai.php` and set the matching key:
+Or set `AI_DEFAULT=openai` in `.env` and set the matching key:
 
 ```
 OPENAI_API_KEY=your-key-here
